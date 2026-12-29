@@ -1,0 +1,171 @@
+<title>waypoint.</title>
+<meta name="claude:search" content="waypoint. is a career exploration site for students: browse professions, take an interest quiz, see career matches, tick off skills on a roadmap, and find courses and internship portals.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* layout: sticky nav, one view per page, route-line roadmap */
+:root{--forest:#173c35;--sage:#91a99a;--ivory:#f6f3ea;--gold:#d4a95d;--char:#252c2a;--terra:#a64f32;--paper:#fffdf7;
+--bg:var(--ivory);--card:var(--paper);--ink:var(--char);--mute:#4f5b57;--line:#d9ddd0;--primary:var(--forest);--tint:#e4ebe4;--accent:var(--gold);--cta:var(--forest);--on:var(--ivory);color-scheme:light;
+--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:Figtree,system-ui,sans-serif}
+/* one palette mix per page */
+body[data-page=careers],body[data-page=about]{--card:#e4ebe4;--tint:var(--paper);--line:#c3d0c5;--accent:var(--sage)}
+body[data-page=assessment]{--bg:var(--forest);--card:#1f4a41;--ink:var(--ivory);--mute:#c3d2c9;--line:#47685e;--primary:var(--gold);--tint:#2c5a4f;--cta:var(--gold);--on:var(--char)}
+body[data-page=roadmaps]{--bg:var(--sage);--card:var(--ivory);--mute:var(--char);--line:#c9d1c4;--primary:var(--char);--accent:var(--char);--cta:var(--char)}
+body[data-page=resources]{--primary:var(--terra);--tint:#f3e2d8;--line:#e3d5c8;--accent:var(--terra);--cta:var(--terra)}
+body[data-page=opportunities]{--bg:var(--forest);--ink:var(--ivory);--mute:#c3d2c9;--line:#47685e;--primary:var(--gold);--tint:var(--ivory)}
+body[data-page=opportunities] .card{--ink:var(--char);--mute:#4f5b57;--primary:var(--forest);--tint:#e4ebe4;background:var(--ivory);color:var(--ink)}
+body[data-page=opportunities] .chip{color:var(--forest)}
+*{box-sizing:border-box}
+body{background:var(--bg);min-height:100%;color:var(--ink);font:16px/1.6 var(--fb)}
+h1,h2,h3{font-family:var(--fd);line-height:1.12;margin:0;text-wrap:balance}
+h1,h2{color:var(--primary)}
+h1{font-size:clamp(2.3rem,6vw,3.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,4vw,2.3rem)}h3{font-size:1.2rem}
+p{margin:0;max-width:65ch}a{color:var(--primary)}
+.wrap{max-width:1080px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--forest);z-index:5;--primary:var(--gold);--accent:var(--gold);--ink:var(--ivory)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--forest);z-index:10}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:10px}
+.logo{font:800 1.4rem var(--fd);color:var(--ivory);text-decoration:none;margin-right:auto}.logo b{color:var(--accent)}
+nav{display:flex;gap:2px 16px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;padding:4px 0;border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--primary);border-color:var(--accent)}
+main{padding-block:40px 64px;min-height:70vh}
+.stack{display:flex;flex-direction:column;gap:24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mute{color:var(--mute)}
+a.card:hover{border-color:var(--sage)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn{font:700 .95rem var(--fb);border-radius:8px;padding:10px 18px;border:1.5px solid var(--primary);background:transparent;color:var(--primary);cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--cta);border-color:var(--cta);color:var(--on)}
+.chip{font-size:.8rem;font-weight:700;background:var(--tint);color:var(--primary);border-radius:99px;padding:3px 10px}
+button.chip{border:1.5px solid transparent;padding:6px 14px}
+button.chip[aria-pressed="true"]{border-color:var(--primary)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:center;background:var(--tint);border-radius:20px;padding:clamp(22px,5vw,52px)}
+.hero>*{min-width:0}
+.hero{background:var(--forest);color:var(--ivory)}.hero h1{color:var(--ivory)}
+.hero a.btn{color:var(--ivory);border-color:var(--ivory)}.hero a.primary{background:var(--gold);border-color:var(--gold);color:var(--char)}
+.hero .card{color:var(--char)}
+.route{list-style:none;margin:0;padding:0}
+.route li{position:relative;padding:0 0 26px 42px}.route li:last-child{padding-bottom:0}
+.route li::before{content:"";position:absolute;left:5px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--card);border:4px solid var(--accent)}
+.route li:not(:last-child)::after{content:"";position:absolute;left:13px;top:26px;bottom:0;width:4px;background:var(--sage);border-radius:4px}
+.route li.done::before{background:var(--accent)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.opt{text-align:left;border-color:var(--line);color:var(--ink);background:var(--card);font-weight:500;padding:14px 16px}
+.opt[aria-pressed="true"]{border-color:var(--primary);background:var(--tint)}
+label.skill{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:5px 0}
+label.skill input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:var(--accent)}
+.pct{font:800 2rem var(--fd);color:var(--primary);font-variant-numeric:tabular-nums}
+.narrow{max-width:680px;width:100%;margin:auto}
+footer{border-top:1px solid var(--line);padding-block:20px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header><div class="wrap"><a class="logo" href="#home">waypoint<b>.</b></a><nav id="nav"></nav></div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap mute">waypoint. is a student portfolio project. Quiz results are a starting point for exploring, not professional career advice.</div></footer>
+
+<script>
+// Put your email here to show it on the Contact page.
+const CONTACT_EMAIL="";
+
+/* Interest traits: build, analyse, design, people, protect, organise */
+const TRAITS={b:"Building things",a:"Analysing data",d:"Visual design",p:"Working with people",s:"Protecting systems",o:"Planning and organising"};
+const CAREERS=[
+{id:"frontend",name:"Frontend developer",field:"Software",w:{b:3,d:2,a:1},about:"Builds the screens people click, type and scroll through.",day:"Turning designs into responsive pages, fixing layout bugs, connecting APIs.",skills:["HTML and semantic markup","CSS layouts (Flexbox, Grid)","JavaScript fundamentals","Git and GitHub","A framework such as React","Calling REST APIs","Accessibility basics","Testing components","Deploying a project"]},
+{id:"backend",name:"Backend developer",field:"Software",w:{b:3,a:2,s:1},about:"Builds the servers, databases and logic behind an app.",day:"Designing APIs, writing database queries, tracking down slow or failing requests.",skills:["A language: Python, Java or JavaScript","Data structures and algorithms","Git and GitHub","SQL and database design","Building REST APIs","Authentication","Writing automated tests","Docker basics","Deploying and monitoring"]},
+{id:"data",name:"Data analyst",field:"Data",w:{a:3,o:1,p:1},about:"Finds answers in data and explains what they mean.",day:"Cleaning spreadsheets, writing SQL, building dashboards, presenting findings.",skills:["Excel or Google Sheets","Basic statistics","SQL queries","Data cleaning","Python with pandas","Charts and visualisation","Power BI or Tableau","Telling a story with data","An end-to-end portfolio analysis"]},
+{id:"ux",name:"UX designer",field:"Design",w:{d:3,p:2,a:1},about:"Works out what users need and designs products that are easy to use.",day:"Interviewing users, sketching flows, prototyping and testing.",skills:["Design principles","Figma basics","Typography and colour","User interviews","Personas and user flows","Wireframing","Interactive prototypes","Usability testing","A written case study"]},
+{id:"ml",name:"Machine learning engineer",field:"Data",w:{a:3,b:2},about:"Builds models that learn from data and puts them into products.",day:"Preparing data, training and evaluating models, shipping them behind an API.",skills:["Python","Linear algebra and probability","Git and GitHub","pandas and NumPy","Core ML algorithms","Model evaluation","Deep learning basics","A framework such as PyTorch","Serving a model"]},
+{id:"cyber",name:"Cybersecurity analyst",field:"Security",w:{s:3,a:2,o:1},about:"Protects systems and data, and investigates suspicious activity.",day:"Reviewing alerts, checking for vulnerabilities, writing incident reports.",skills:["Networking basics","Linux command line","How the web works","Common web vulnerabilities","Cryptography basics","Scripting in Python","Reading logs","Incident response","Legal practice labs"]},
+{id:"pm",name:"Product manager",field:"Product",w:{p:3,o:3,a:1},about:"Decides what to build and keeps the team moving toward it.",day:"Talking to users, writing requirements, setting priorities, running meetings.",skills:["Clear writing","User research","How software is built","Writing requirements","Prioritisation","Wireframing","Product metrics","Agile and sprint planning","A product teardown or PRD"]},
+{id:"marketing",name:"Digital marketer",field:"Marketing",w:{p:2,d:2,o:2,a:1},about:"Helps the right people discover a product and care about it.",day:"Planning content, running campaigns, reading analytics.",skills:["Writing for an audience","Basic visual design","Social media planning","SEO basics","Content calendar","Email campaigns","Web analytics","Paid ads basics","A documented campaign"]}];
+const STAGES=["Foundations","Core skills","Job ready"];
+
+const QUIZ=[
+["A free Saturday project sounds best if you can…",[["Make an app that actually works",{b:2}],["Make a poster or screen look beautiful",{d:2}],["Dig into numbers to find a pattern",{a:2}],["Organise an event with friends",{o:1,p:1}]]],
+["In a group project you usually…",[["Write most of the code",{b:2}],["Plan tasks and deadlines",{o:2}],["Present and keep everyone talking",{p:2}],["Check everything for mistakes and risks",{s:2}]]],
+["A website you use is confusing. You first want to…",[["Redraw the screen your way",{d:2}],["Ask others where they get stuck",{p:2}],["Rebuild the broken part",{b:2}],["Check whether your data is safe on it",{s:2}]]],
+["Which news would you open first?",[["How a big data breach happened",{s:2}],["What election or sports statistics show",{a:2}],["How a brand's campaign went viral",{p:1,d:1}],["A new tool developers are building with",{b:2}]]],
+["You feel most satisfied when…",[["Something you made runs",{b:2}],["Someone says it was easy to use",{d:1,p:1}],["A messy plan becomes clear",{o:2}],["You solve a puzzle nobody else spotted",{s:1,a:1}]]],
+["Pick a tool to get really good at.",[["A spreadsheet or SQL",{a:2}],["Figma",{d:2}],["The Linux terminal",{s:2}],["A project planning board",{o:2}]]],
+["Friends come to you for…",[["Advice and listening",{p:2}],["Fixing their laptop or account",{s:1,b:1}],["Making their slides look good",{d:2}],["Sorting out trip plans and budgets",{o:2}]]],
+["Which question is most interesting?",[["Why did sales drop last month?",{a:2}],["How could an attacker get in?",{s:2}],["What should we build next, and why?",{o:1,p:1}],["How should this feel to use?",{d:2}]]]];
+
+const RES=[
+["freeCodeCamp","Software","Free coding courses with certificates","https://www.freecodecamp.org/"],
+["MDN Learn web development","Software","Reference-quality HTML, CSS and JavaScript lessons","https://developer.mozilla.org/en-US/docs/Learn_web_development"],
+["CS50x","Software","Harvard's free introduction to computer science","https://cs50.harvard.edu/x/"],
+["Kaggle Learn","Data","Short hands-on Python, SQL and ML courses","https://www.kaggle.com/learn"],
+["NPTEL","Any field","Courses from Indian institutes, with optional exams","https://nptel.ac.in/"],
+["SWAYAM","Any field","Government of India online course platform","https://swayam.gov.in/"],
+["Figma design basics","Design","Guides to design fundamentals","https://www.figma.com/resource-library/design-basics/"],
+["PortSwigger Web Security Academy","Security","Free, legal web security labs","https://portswigger.net/web-security"],
+["roadmap.sh","Software","Community-made developer roadmaps","https://roadmap.sh/"],
+["HubSpot Academy","Marketing","Free marketing courses","https://academy.hubspot.com/"],
+["Atlassian Agile Coach","Product","Plain guides to agile and product work","https://www.atlassian.com/agile"]];
+
+const OPPS=[
+["Internshala","Internships","Student internships across India","https://internshala.com/"],
+["AICTE internship portal","Internships","Internships for students of AICTE institutions","https://internship.aicte-india.org/"],
+["LinkedIn Jobs","Jobs","Filter by internship and entry level","https://www.linkedin.com/jobs/"],
+["Unstop","Competitions","Hackathons, case contests and hiring challenges","https://unstop.com/"],
+["Major League Hacking","Competitions","Student hackathons","https://mlh.io/"],
+["Google Summer of Code","Open source","Mentored open source contributions; applications are seasonal","https://summerofcode.withgoogle.com/"],
+["Outreachy","Open source","Paid remote internships with eligibility rules","https://www.outreachy.org/"]];
+
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("wp-"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("wp-"+k,JSON.stringify(v))}catch{}}};
+let answers=store.get("answers",[]),done=store.get("done",{}),picked=store.get("picked","frontend");
+let step=0,field="All",q="",resF="All",oppF="All";
+
+/* Score each trait against its maximum possible, then compare the shape with each career (cosine similarity). */
+const MAX={};QUIZ.forEach(([,opts])=>Object.keys(TRAITS).forEach(t=>MAX[t]=(MAX[t]||0)+Math.max(...opts.map(o=>o[1][t]||0))));
+function scores(ans){const s={};Object.keys(TRAITS).forEach(t=>s[t]=0);ans.forEach((c,i)=>{for(const[t,v]of Object.entries(QUIZ[i][1][c][1]))s[t]+=v});Object.keys(s).forEach(t=>s[t]/=MAX[t]);return s}
+function matches(ans){const s=scores(ans),len=o=>Math.hypot(...Object.values(o));return CAREERS.map(c=>{const dot=Object.entries(c.w).reduce((n,[t,v])=>n+v*s[t],0);return{...c,match:Math.round(100*dot/(len(c.w)*len(s)||1))}}).sort((a,b)=>b.match-a.match)}
+const complete=()=>answers.filter(a=>a!=null).length===QUIZ.length;
+const have=c=>(done[c.id]||[]).length;
+
+const $=id=>document.getElementById(id);
+const head=(h,p)=>`<div class="stack" style="gap:8px"><h2>${h}</h2><p class="mute">${p}</p></div>`;
+const chips=(list,cur,key)=>`<div class="row">${list.map(x=>`<button class="chip" data-${key}="${x}" aria-pressed="${x===cur}">${x}</button>`).join("")}</div>`;
+const links=(list,f,key)=>`${chips(["All",...new Set(list.map(r=>r[1]))],f,key)}<div class="grid">${list.filter(r=>f==="All"||r[1]===f).map(([n,t,d,u])=>`<article class="card"><div class="row"><span class="chip">${t}</span></div><h3>${n}</h3><p class="mute">${d}</p><p style="margin-top:auto"><a href="${u}" target="_blank" rel="noopener">Visit ${n}</a></p></article>`).join("")}</div>`;
+const careerCards=()=>{const t=q.toLowerCase(),l=CAREERS.filter(c=>(field==="All"||c.field===field)&&(c.name+c.about+c.skills.join()).toLowerCase().includes(t));return l.length?l.map(c=>`<article class="card"><div class="row"><span class="chip">${c.field}</span></div><h3>${c.name}</h3><p>${c.about}</p><p class="mute"><b>A typical day:</b> ${c.day}</p><div class="row" style="margin-top:auto"><button data-road="${c.id}">View roadmap</button></div></article>`).join(""):`<p>No careers match that search. Try a skill such as "SQL" or "Figma".</p>`};
+
+const PAGES={
+home:["Home",()=>`<div class="stack" style="gap:48px"><section class="hero"><div class="stack"><h1>Find the career that fits how you think</h1><p>Answer ${QUIZ.length} quick questions, see which roles match your interests, then track the skills you still need.</p><div class="row"><a class="btn primary" href="#assessment">Take the quiz</a><a class="btn" href="#careers">Browse careers</a></div></div>
+<div class="card"><h3>Your route</h3><ol class="route"><li class="${complete()?"done":""}"><b>Discover</b><br><span class="mute">Take the interest quiz</span></li><li><b>Compare</b><br><span class="mute">Read about your top matches</span></li><li><b>Close the gap</b><br><span class="mute">Tick off skills on a roadmap</span></li><li><b>Apply</b><br><span class="mute">Find internships and contests</span></li></ol></div></section>
+<section class="grid">${[["careers","Career library",`${CAREERS.length} professions and what a day in each looks like.`],["roadmaps","Career roadmaps","Skills in order, with a checklist that shows your gap."],["opportunities","Opportunities","Internship portals, hackathons and open source programmes."]].map(([h,t,d])=>`<a class="card" href="#${h}" style="text-decoration:none;color:inherit"><h3>${t}</h3><p class="mute">${d}</p></a>`).join("")}</section></div>`],
+careers:["Career library",()=>`<div class="stack">${head("Career library","Search by role or skill, or filter by field.")}<input id="search" type="search" placeholder="Search careers or skills" aria-label="Search careers" value="${q.replace(/"/g,"&quot;")}">${chips(["All",...new Set(CAREERS.map(c=>c.field))],field,"field")}<div class="grid" id="list">${careerCards()}</div></div>`],
+assessment:["Skill assessment",()=>{if(step>=QUIZ.length&&complete()){const m=matches(answers),s=scores(answers);return `<div class="stack">${head("Your matches","The percentage shows how closely your interest pattern resembles each role. It does not measure ability.")}<div class="grid">${m.slice(0,3).map(c=>{const why=Object.keys(c.w).sort((a,b)=>s[b]*c.w[b]-s[a]*c.w[a]).filter(t=>s[t]>0).slice(0,2).map(t=>TRAITS[t].toLowerCase());return `<article class="card"><span class="pct">${c.match}%</span><h3>${c.name}</h3><div class="bar"><i style="width:${c.match}%"></i></div><p class="mute">${why.length?"Matches your interest in "+why.join(" and ")+".":c.about}</p><div class="row" style="margin-top:auto"><button class="primary" data-road="${c.id}">Check my skill gap</button></div></article>`}).join("")}</div>
+<div class="card"><h3>Your interest profile</h3>${Object.entries(TRAITS).map(([t,n])=>`<div><div class="row" style="justify-content:space-between"><span>${n}</span><span class="mute">${Math.round(s[t]*100)}%</span></div><div class="bar"><i style="width:${s[t]*100}%"></i></div></div>`).join("")}</div><div class="row"><button data-retake>Retake quiz</button></div></div>`}
+const[text,opts]=QUIZ[step];return `<div class="stack narrow">${head("Interest quiz",`Question ${step+1} of ${QUIZ.length}. Pick what sounds most like you.`)}<div class="bar"><i style="width:${step/QUIZ.length*100}%"></i></div><h3>${text}</h3><div class="stack" style="gap:10px">${opts.map((o,i)=>`<button class="opt" data-ans="${i}" aria-pressed="${answers[step]===i}">${o[0]}</button>`).join("")}</div><div class="row">${step?'<button data-back>Previous question</button>':""}</div></div>`}],
+roadmaps:["Career roadmaps",()=>{const c=CAREERS.find(x=>x.id===picked)||CAREERS[0],d=done[c.id]||[],pct=Math.round(d.length/c.skills.length*100),next=c.skills.filter(s=>!d.includes(s)).slice(0,3);return `<div class="stack">${head("Career roadmaps","Tick the skills you already have. What's left is your skill gap. Ticks are saved in this browser.")}<div class="row">${CAREERS.map(x=>`<button class="chip" data-road="${x.id}" aria-pressed="${x.id===c.id}">${x.name}</button>`).join("")}</div>
+<div class="card"><div class="row"><span class="pct">${pct}%</span><h3>${c.name}: ${d.length} of ${c.skills.length} skills</h3></div><div class="bar"><i style="width:${pct}%"></i></div><p>${next.length?"<b>Learn next:</b> "+next.join(", "):"You've ticked every skill. Build a project that shows them, then start applying."}</p></div>
+<div class="card"><ol class="route">${STAGES.map((st,i)=>{const sk=c.skills.slice(i*3,i*3+3);return `<li class="${sk.every(s=>d.includes(s))?"done":""}"><h3>${st}</h3>${sk.map(s=>`<label class="skill"><input type="checkbox" data-skill="${s}" ${d.includes(s)?"checked":""}><span>${s}</span></label>`).join("")}</li>`}).join("")}</ol></div><div class="row"><a class="btn" href="#resources">Find courses</a></div></div>`}],
+resources:["Resources",()=>`<div class="stack">${head("Resources","Courses and learning material. Check each site for current pricing and certificate fees.")}${links(RES,resF,"res")}</div>`],
+opportunities:["Opportunities",()=>`<div class="stack">${head("Opportunities","Places to look for internships, jobs and experience. Confirm eligibility and deadlines on each site.")}${links(OPPS,oppF,"opp")}</div>`],
+about:["About & contact",()=>`<div class="stack narrow">${head("About waypoint.","Choosing a career is easier when you can compare roles, see the skills they ask for and know where you stand.")}<div class="card"><h3>How matching works</h3><p>Each quiz answer adds points to one or two of six interests. Your scores are compared with the interest mix of each career, and the closest ones rank first.</p></div>
+<form class="card" id="contact"><h3>Contact</h3><p class="mute">${CONTACT_EMAIL?"Write your message, copy it, and email it to <b>"+CONTACT_EMAIL+"</b>.":"Write your message and copy it to send. A contact address has not been added yet."}</p><label for="cname">Your name</label><input id="cname" required><label for="cmsg">Message</label><textarea id="cmsg" rows="4" required></textarea><div class="row"><button class="primary">Copy message</button><span id="status" role="status"></span></div></form></div>`]};
+
+const current=()=>PAGES[location.hash.slice(1)]?location.hash.slice(1):"home";
+function render(){const p=current();document.body.dataset.page=p;$("nav").innerHTML=Object.entries(PAGES).map(([k,[n]])=>`<a href="#${k}" ${k===p?'aria-current="page"':""}>${n}</a>`).join("");$("app").innerHTML=PAGES[p][1]()}
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+
+$("app").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.ans!==undefined){answers[step]=+d.ans;store.set("answers",answers);step++}
+else if("back" in d)step--;
+else if("retake" in d){answers=[];step=0;store.set("answers",answers)}
+else if(d.field)field=d.field;else if(d.res)resF=d.res;else if(d.opp)oppF=d.opp;
+else if(d.road){picked=d.road;store.set("picked",picked);if(current()!=="roadmaps"){location.hash="roadmaps";return}}
+else return;render()});
+$("app").addEventListener("change",e=>{const s=e.target.dataset.skill;if(!s)return;const set=new Set(done[picked]);e.target.checked?set.add(s):set.delete(s);done[picked]=[...set];store.set("done",done);render();document.querySelector(`[data-skill="${CSS.escape(s)}"]`)?.focus({preventScroll:true})});
+$("app").addEventListener("input",e=>{if(e.target.id==="search"){q=e.target.value;$("list").innerHTML=careerCards()}});
+$("app").addEventListener("submit",e=>{e.preventDefault();const t=`From ${$("cname").value}:\n${$("cmsg").value}`;const fail=()=>{$("cmsg").select();$("status").textContent="Press Ctrl+C to copy the selected message."};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>$("status").textContent="Copied. Nothing has been sent yet.",fail):fail()});
+
+if(complete())step=QUIZ.length;
+render();
+</script>
