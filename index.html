@@ -1,3 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>waypoint.</title>
 <meta name="claude:search" content="waypoint. is a career exploration site for students: browse professions, take an interest quiz, see career matches, tick off skills on a roadmap, and find courses and internship portals.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -64,6 +70,8 @@ label.skill input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:v
 footer{border-top:1px solid var(--line);padding-block:20px;font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+</head>
+<body>
 
 <header><div class="wrap"><a class="logo" href="#home">waypoint<b>.</b></a><nav id="nav"></nav></div></header>
 <main class="wrap" id="app"></main>
@@ -169,3 +177,5 @@ $("app").addEventListener("submit",e=>{e.preventDefault();const t=`From ${$("cna
 if(complete())step=QUIZ.length;
 render();
 </script>
+</body>
+</html>
